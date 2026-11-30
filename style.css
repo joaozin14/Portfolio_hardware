@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. RESET GERAL E CONFIGURAÇÕES DE TELA
+1. RESET GERAL E CONFIGURAÇÕES DE TELA
    ========================================================================== */
 * {
     margin: 0;
@@ -21,7 +21,7 @@ body {
 }
 
 /* ==========================================================================
-   2. CABEÇALHO (HEADER - LOGO NO CENTRO E MENU NA DIREITA)
+2. CABEÇALHO (HEADER - LOGO NO CENTRO E MENU NA DIREITA)
    ========================================================================== */
 header {
     background-color: #fcfcfc;
@@ -85,7 +85,7 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-   3. SEÇÃO SOBRE MIM (ATUALIZADO)
+3. SEÇÃO SOBRE MIM (ATUALIZADO)
    ========================================================================== */
 #sobre-mim {
     width: 100%;
@@ -96,7 +96,6 @@ nav ul li a:hover {
     width: 100%;
     display: flex;
     align-items: center;
-    /* Alinha os blocos dando o espaço proporcional interno */
     justify-content: center; 
     gap: 170px; 
 }
@@ -115,7 +114,6 @@ nav ul li a:hover {
     box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    /* Removido os margins fixos daqui para não quebrar o mobile */
 }
 
 .sobre-foto img:hover {
@@ -142,12 +140,19 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-   4. SEÇÃO PCS (ESTRUTURA BASE DO CARROSSEL)
+4. SEÇÃO PROJETOS (CARROSSEL E VÍDEO)
    ========================================================================== */
-#pcs {
+#pcs, #projeto-video {
     width: 100%;
     padding: 80px 60px;
+}
+
+#pcs {
     background-color: #f7f9fa;
+}
+
+#projeto-video {
+    background-color: #fcfcfc;
 }
 
 .pcs-container {
@@ -204,33 +209,33 @@ nav ul li a:hover {
     top: -2px;
 }
 
-.pc-carrossel {
+/* --- Mídia Direita: Carrossel e Vídeo com Mesma Proporção --- */
+.pc-carrossel, .pc-video {
     width: 50%;
     position: relative;
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    background-color: #151515;
 }
 
 .carrossel-slides {
     display: flex;
     width: 100%;
-    /* Garante animações suaves de transição */
     transition: transform 0.4s ease-in-out; 
 }
 
 .slide {
     min-width: 100%;
-    background-color: #151515; /* Fundo escuro para preencher as sobras da foto sem estragar o design */
+    background-color: #151515;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.slide img {
+.slide img, .pc-video video {
     width: 100%;
     height: 400px;
-    /* Altera de cover para contain: remove o zoom e mostra a foto inteira sem cortes */
     object-fit: contain; 
     display: block;
 }
@@ -280,12 +285,13 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-   5. SEÇÃO CONTATO (ATUALIZADA COM O AZUL ESCURO DA LOGO)
+5. SEÇÃO CONTATO (ATUALIZADA COM O AZUL ESCURO DA LOGO)
    ========================================================================== */
 #contato {
     width: 100%;
     padding: 80px 60px;
     text-align: center;
+    background-color: #f7f9fa;
 }
 
 .contato-titulo {
@@ -338,13 +344,12 @@ nav ul li a:hover {
 }
 
 .form-group input:focus {
-    border-color: #0d4f75; /* Foco muda para o azul da logo */
+    border-color: #0d4f75;
 }
 
-/* Botão Enviar com o Azul da Logo */
 .btn-enviar {
     width: 100%;
-    background-color: #0d4f75; /* Azul Escuro da Logo */
+    background-color: #0d4f75;
     color: white;
     border: none;
     padding: 16px;
@@ -357,12 +362,11 @@ nav ul li a:hover {
 }
 
 .btn-enviar:hover {
-    background-color: #0a3d5a; /* Tom ligeiramente mais escuro no hover */
+    background-color: #0a3d5a;
     transform: translateY(-2px);
     box-shadow: 0px 5px 15px rgba(13, 79, 117, 0.3);
 }
 
-/* Grid de Cards Inferiores */
 .contato-cards {
     width: 100%;
     background-color: #eaeaea; 
@@ -374,34 +378,27 @@ nav ul li a:hover {
     border-bottom: 15px solid #0d4f75; 
 }
 
-/* O Card individual agora é um Link '<a>' */
 .card-item {
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-decoration: none; /* Remove qualquer sublinhado de link do bloco todo */
-    
-    /* Configuração da Borda Individual */
-    background-color: #f5f5f5; /* Um fundo ligeiramente mais claro que o container de trás */
-    border: 2px solid #cccccc; /* Borda cinza discreta inicial */
+    text-decoration: none;
+    background-color: #f5f5f5;
+    border: 2px solid #cccccc;
     padding: 30px 20px;
     border-radius: 12px;
-    
-    /* Transição suave para quando o usuário passar o mouse */
     transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
 }
 
-/* Efeito Interativo ao passar o mouse ou tocar no Card */
 .card-item:hover {
-    transform: translateY(-5px); /* Dá um leve salto para cima */
-    border-color: #0d4f75; /* A borda acende com o azul da sua logo */
-    background-color: #ffffff; /* O fundo fica branco puro para destacar */
-    box-shadow: 0px 8px 20px rgba(13, 79, 117, 0.15); /* Sombra suave azulada */
+    transform: translateY(-5px);
+    border-color: #0d4f75;
+    background-color: #ffffff;
+    box-shadow: 0px 8px 20px rgba(13, 79, 117, 0.15);
 }
 
-/* Círculos dos Ícones */
 .icon-circle {
     width: 90px;
     height: 90px;
@@ -426,7 +423,6 @@ nav ul li a:hover {
     letter-spacing: 1px;
 }
 
-/* Estilização do texto abaixo do título */
 .card-item p {
     color: #555555;
     font-size: 1.05rem;
@@ -434,29 +430,28 @@ nav ul li a:hover {
     transition: color 0.3s ease;
 }
 
-/* Se o usuário passar o mouse no card, o texto do @ ou telefone também fica azul */
 .card-item:hover p {
     color: #0d4f75;
 }
 
 /* ==========================================================================
-   6. RESPONSIVIDADE (TELA CHEIA PARA NOTEBOOKS, TABLETS E CELULARES)
+6. RESPONSIVIDADE (TELA CHEIA PARA NOTEBOOKS, TABLETS E CELULARES)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    Notebooks e Telas Médias (Até 1024px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-    #sobre-mim, #pcs, #contato {
-        padding: 60px 40px; /* Reduz um pouco as margens laterais */
+    #sobre-mim, #pcs, #projeto-video, #contato {
+        padding: 60px 40px;
     }
 
     .sobre-container {
-        gap: 60px; /* Aproxima um pouco o texto da foto */
+        gap: 60px;
     }
 
     .sobre-foto img {
-        width: 350px; /* Foto ligeiramente menor para notebooks */
+        width: 350px;
         height: 350px;
     }
 
@@ -482,7 +477,6 @@ nav ul li a:hover {
         gap: 25px;
     }
 
-    /* Seção Sobre Mim vira uma coluna */
     .sobre-container {
         flex-direction: column;
         text-align: center;
@@ -501,28 +495,25 @@ nav ul li a:hover {
         max-width: 100%;
     }
 
-    /* Seção PCs vira uma coluna (Vertical) */
     .pcs-container {
         flex-direction: column;
     }
 
-    .pc-info, .pc-carrossel {
+    .pc-info, .pc-carrossel, .pc-video {
         width: 100%; 
     }
 
-    /* === NOVOS AJUSTES DA SEÇÃO DE PORTFÓLIO DE PCs === */
     .pc-info h2, .pc-info h3 {
-        text-align: center; /* Centraliza o Título e o Subtítulo no mobile */
+        text-align: center;
     }
 
     .pc-info p {
-        text-align: justify; /* Mantém o parágrafo alinhado/justificado nas laterais */
+        text-align: justify;
     }
 
     .pc-info ul li {
-        text-align: left; /* Garante que os tópicos das especificações comecem alinhados à esquerda */
+        text-align: left;
     }
-    /* ================================================= */
 
     .form-row {
         gap: 15px;
@@ -543,11 +534,10 @@ nav ul li a:hover {
         padding: 15px 20px;
     }
 
-    #sobre-mim, #pcs, #contato {
+    #sobre-mim, #pcs, #projeto-video, #contato {
         padding: 50px 20px; 
     }
 
-    /* Reduz o tamanho da foto quadrada e a mantém em foco no centro da telinha */
     .sobre-foto img {
         width: 280px; 
         height: 280px;
@@ -558,7 +548,7 @@ nav ul li a:hover {
         font-size: 2rem; 
     }
 
-    .slide img {
+    .slide img, .pc-video video {
         height: 280px;
     }
 
