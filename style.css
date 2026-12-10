@@ -85,7 +85,7 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-3. SEÇÃO SOBRE MIM (ATUALIZADO)
+3. SEÇÃO SOBRE MIM
    ========================================================================== */
 #sobre-mim {
     width: 100%;
@@ -140,14 +140,14 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-4. SEÇÃO PROJETOS (CARROSSEL E VÍDEO)
+4. SEÇÕES DE PROJETOS (CARROSSEL DE FOTOS E VÍDEOS)
    ========================================================================== */
-#pcs, #projeto-video {
+#pcs, #projeto-video, #projeto-3 {
     width: 100%;
     padding: 80px 60px;
 }
 
-#pcs {
+#pcs, #projeto-3 {
     background-color: #f7f9fa;
 }
 
@@ -209,8 +209,8 @@ nav ul li a:hover {
     top: -2px;
 }
 
-/* --- Mídia Direita: Carrossel e Vídeo com Mesma Proporção --- */
-.pc-carrossel, .pc-video {
+/* --- Estrutura do Carrossel (Suporta Fotos e Vídeos) --- */
+.pc-carrossel {
     width: 50%;
     position: relative;
     overflow: hidden;
@@ -233,7 +233,7 @@ nav ul li a:hover {
     align-items: center;
 }
 
-.slide img, .pc-video video {
+.slide img, .slide video {
     width: 100%;
     height: 400px;
     object-fit: contain; 
@@ -252,6 +252,7 @@ nav ul li a:hover {
     cursor: pointer;
     border-radius: 50%;
     transition: background-color 0.3s;
+    z-index: 2;
 }
 
 .carrossel-btn:hover {
@@ -263,11 +264,12 @@ nav ul li a:hover {
 
 .carrossel-indicadores {
     position: absolute;
-    bottom: 20px;
+    top: 18px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 10px;
+    z-index: 2;
 }
 
 .bolinha {
@@ -285,13 +287,13 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-5. SEÇÃO CONTATO (ATUALIZADA COM O AZUL ESCURO DA LOGO)
+5. SEÇÃO CONTATO
    ========================================================================== */
 #contato {
     width: 100%;
     padding: 80px 60px;
     text-align: center;
-    background-color: #f7f9fa;
+    background-color: #fcfcfc;
 }
 
 .contato-titulo {
@@ -435,14 +437,12 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-6. RESPONSIVIDADE (TELA CHEIA PARA NOTEBOOKS, TABLETS E CELULARES)
+6. RESPONSIVIDADE (NOTEBOOKS, TABLETS E CELULARES)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Notebooks e Telas Médias (Até 1024px)
-   -------------------------------------------------------------------------- */
+/* Notebooks e Telas Médias (Até 1024px) */
 @media (max-width: 1024px) {
-    #sobre-mim, #pcs, #projeto-video, #contato {
+    #sobre-mim, #pcs, #projeto-video, #projeto-3, #contato {
         padding: 60px 40px;
     }
 
@@ -460,9 +460,7 @@ nav ul li a:hover {
     }
 }
 
-/* --------------------------------------------------------------------------
-   Tablets e Telas Pequenas (Até 768px)
-   -------------------------------------------------------------------------- */
+/* Tablets e Telas Pequenas (Até 768px) */
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;
@@ -499,7 +497,7 @@ nav ul li a:hover {
         flex-direction: column;
     }
 
-    .pc-info, .pc-carrossel, .pc-video {
+    .pc-info, .pc-carrossel {
         width: 100%; 
     }
 
@@ -526,15 +524,13 @@ nav ul li a:hover {
     }
 }
 
-/* --------------------------------------------------------------------------
-   Smartphones e Celulares (Até 480px)
-   -------------------------------------------------------------------------- */
+/* Smartphones e Celulares (Até 480px) */
 @media (max-width: 480px) {
     header {
         padding: 15px 20px;
     }
 
-    #sobre-mim, #pcs, #projeto-video, #contato {
+    #sobre-mim, #pcs, #projeto-video, #projeto-3, #contato {
         padding: 50px 20px; 
     }
 
@@ -548,7 +544,7 @@ nav ul li a:hover {
         font-size: 2rem; 
     }
 
-    .slide img, .pc-video video {
+    .slide img, .slide video {
         height: 280px;
     }
 
