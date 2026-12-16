@@ -287,7 +287,7 @@ nav ul li a:hover {
 }
 
 /* ==========================================================================
-5. SEÇÃO CONTATO
+5. SEÇÃO CONTATO (2 CARDS CENTRALIZADOS: INSTAGRAM E TELEFONE)
    ========================================================================== */
 #contato {
     width: 100%;
@@ -371,12 +371,14 @@ nav ul li a:hover {
 
 .contato-cards {
     width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
     background-color: #eaeaea; 
     padding: 60px 40px;
     border-radius: 8px;
     display: flex;
-    justify-content: space-around;
-    gap: 30px;
+    justify-content: center;
+    gap: 40px;
     border-bottom: 15px solid #0d4f75; 
 }
 
